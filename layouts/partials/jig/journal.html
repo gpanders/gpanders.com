@@ -1,0 +1,8 @@
+<figcaption><strong>Which prompts survive a power failure?</strong> Jig writes four prompts to a simulated disk. Play or drag the slider, then pull the plug while writes are pending. Jig confirms each prompt only after the disk syncs.</figcaption>
+<label class="disk-position">Disk operation <input type="range" min="0" value="0" disabled></label>
+<div role="img" aria-label="Each block contains 16 bytes of the journal. Pending writes can be damaged by a crash. Synced writes survive. After restart, check which prompts Jig recovered.">
+  <div class="disk-label"><b>Journal file</b> · 16 bytes per block, left to right across each row</div>
+  <div class="sectors"></div>
+  <div class="legend"><span data-state="pending">Pending</span><span data-state="synced">Synced</span></div>
+</div>
+<div class="verdict" role="status"></div>

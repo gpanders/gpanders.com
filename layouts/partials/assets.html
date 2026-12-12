@@ -46,3 +46,16 @@
 {{ with resources.Get "js/search.tpl.js" | resources.ExecuteAsTemplate "js/search.js" . | minify | fingerprint }}
   <script defer src="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}"></script>
 {{ end }}
+
+{{ with .Store.Get "jig" }}
+  {{ with resources.Get "css/jig.css" | minify | fingerprint }}
+    <link rel="stylesheet" href="{{ .RelPermalink }}">
+  {{ end }}
+  {{ $scripts := slice "loader" }}
+  {{ range $name, $_ := . }}{{ $scripts = $scripts | append $name }}{{ end }}
+  {{ range $name := $scripts }}
+    {{ with resources.Get (printf "js/jig/%s.js" $name) | minify | fingerprint }}
+      <script defer src="{{ .RelPermalink }}"></script>
+    {{ end }}
+  {{ end }}
+{{ end }}

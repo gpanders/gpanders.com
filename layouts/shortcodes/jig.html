@@ -1,0 +1,28 @@
+{{- $name := .Get 0 -}}
+{{- .Page.Store.SetInMap "jig" $name true -}}
+<figure data-jig="{{ $name }}">
+  {{ partial (printf "jig/%s.html" $name) . }}
+  <output aria-live="polite">Loading…</output>
+  <fieldset disabled aria-label="Playback">
+    <button aria-label="Play" title="Play">
+      <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5v11l9-5.5z"/></svg>
+      <svg viewBox="0 0 16 16" aria-hidden="true"><rect x="3.5" y="2.5" width="3" height="11" rx=".5"/><rect x="9.5" y="2.5" width="3" height="11" rx=".5"/></svg>
+    </button>
+    {{ if eq $name "outbox" }}
+    <label>Reader
+      <select>
+        <option value="500">Every 0.5 s</option>
+        <option value="2000" selected>Every 2 s</option>
+        <option value="5000">Every 5 s</option>
+        <option value="0">Paused</option>
+      </select>
+    </label>
+    {{ else }}
+    <button aria-label="Step" title="Step"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 2.5v11L10.5 8z"/><rect x="11.5" y="2.5" width="2" height="11" rx=".5"/></svg></button>
+    {{ end }}
+    {{ if eq $name "journal" }}<button class="cut">Pull the plug</button>{{ end }}
+    <button aria-label="Reset" title="Reset"><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.8" d="M2.5 2v5h5M3 6a5.5 5.5 0 1 1 0 5"/></svg></button>
+    {{ if ne $name "outbox" }}<small></small>{{ end }}
+  </fieldset>
+  <noscript>Enable JavaScript to use this figure.</noscript>
+</figure>

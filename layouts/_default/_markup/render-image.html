@@ -4,6 +4,7 @@
   - A video file (.mp4, .webm, .mov) renders as a <video> player.
   - An image on its own line renders as a <figure>; its title, if any, becomes
     the caption and may contain Markdown (e.g. an attribution link).
+  - A standalone -dark image uses its -light sibling in light mode if present.
   - An image inside a paragraph renders as a plain <img>.
 
   Requires markup.goldmark.parser.wrapStandAloneImageWithinParagraph = false.
@@ -20,7 +21,13 @@
   </figure>
 {{- else if .IsBlock -}}
   <figure>
+    {{- $light := replaceRE "-dark([.][^.]+)$" "-light$1" $src -}}
+    {{- $paired := and (hasPrefix $src "/media/") (ne $src $light) (fileExists (path.Join "static" $light)) -}}
+    {{ if $paired }}<picture>
+      <source media="(prefers-color-scheme: light)" srcset="{{ $light }}">
+    {{ end }}
     <img src="{{ $src }}" alt="{{ .PlainText }}" loading="lazy">
+    {{ if $paired }}</picture>{{ end }}
     {{- with .Title }}
     <figcaption>{{ . | markdownify }}</figcaption>
     {{- end }}

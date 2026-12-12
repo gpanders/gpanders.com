@@ -1,0 +1,8 @@
+<figcaption><strong>What if the reader falls behind?</strong> Jig writes a word at a time. The app reads a batch every two seconds. Slow the reader down or pause it to see what happens at the 128-byte limit.</figcaption>
+<div role="img" aria-label="Text accumulates in the outbox until the app reads it. If updates exceed 128 bytes, Jig discards them and signals the app to resync when it reads again.">
+  <div class="flow"><b>Jig</b> → <b>Outbox</b> → <b>App</b></div>
+  <div class="flow"><span>Ready</span><span>Empty</span><span>Waiting</span></div>
+  <div class="queue-track"><div class="queue-fill"></div></div>
+  <div class="stream"><b>Queued</b><span></span></div>
+  <div class="stream"><b>Received</b><span></span></div>
+</div>
