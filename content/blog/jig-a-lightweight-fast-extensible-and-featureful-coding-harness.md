@@ -12,9 +12,20 @@ However I was becoming increasingly frustrated at pi's limitations. While pi is 
 
 My other gripe is that pi, like a lot of modern tooling (unfortunately), is written in Typescript and runs under Node. I personally find it a bit irritating that in the world of agents, when we have the ability and the tools to write the fastest, most resource efficient software with the least amount of effort ever required by a programmer, that so much tooling is using web technology for non-web use cases.
 
-Node is fast for what it is. I know that Javascript runtimes are some of the most heavily optimized programs in the world, and there is some fantastic engineering there. But it will always be slower and use more memory and disk space than a language compiled to machine code. And our tools should be as small and as fast as possible so that we can save our precious system resources for doing the real work!
+Node is fast for what it is. I know that Javascript runtimes are some of the most heavily optimized programs in the world, and there is some fantastic engineering there. But our tools should be as small and as fast as possible so that we can save our precious system resources for doing the real work!
 
 So I decided that I would write my own harness. I would do it my way, to match my workflow, and be guided my own values and philosophies. Thus came jig.
+
+The results justify the choice. Aside from the benefits of having my own tool that matches my own workflow, the improvements in resource usage across the board are a real win. The table below shows the results of a benchmark I ran on my laptop (MacBook M5 Pro) comparing vanilla pi and jig (the full results and methodology are published [here](https://gist.github.com/gpanders/fd3e2e07d5af5714965bd67f73d41249)).
+
+| Benchmark | pi | jig |
+| --- | ---: | ---: |
+| Installed size, excluding dependencies | 121 MiB | 36 MiB |
+| Startup with a fresh profile | 224 ms | 9.7 ms |
+| Idle memory (RSS) | 116 MiB | 12 MiB |
+| CPU time for 50 short turns | 517 ms | 154 ms |
+| Resume a 200-turn session | 195 ms | 13.4 ms |
+| That session on disk after exit | 366 KiB | 67 KiB |
 
 ## So what's the big idea?
 
