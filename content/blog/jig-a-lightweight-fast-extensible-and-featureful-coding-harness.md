@@ -1,7 +1,6 @@
 ---
 title: "jig: a lightweight, fast, extensible, and featureful coding harness"
 date: 2026-12-11T21:04:00-06:00
-draft: true
 ---
 Over the last couple of months I've been working on a new personal side project, a coding harness called [jig](https://tangled.org/gpanders.com/jig). Now I know that writing a coding harness is one of the least original things to do these days. [Everyone](https://maki.sh) [is](https://nullprogram.com/blog/2026/10/31/) [doing](https://nanocode.xyz) [it](https://github.com/dirge-code/dirge). Despite the lack of originality, I've been having quite a bit of fun working on it. More fun than I've had working on software in a long time!
 
