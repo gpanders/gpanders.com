@@ -2,6 +2,7 @@ baseURL = "https://gpanders.com"
 locale = "en-US"
 title = "g.p. anders"
 enableGitInfo = true
+enableRobotsTXT = true
 pluralizeListTitles = false
 pygmentsUseClasses = true
 copyright = "Content on this site is licensed CC BY-SA 4.0"
