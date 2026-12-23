@@ -8,8 +8,9 @@
   --accent: #3e6091;
   --field: #f1f2f4;
 
-  --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, Ubuntu, "Helvetica Neue", sans-serif;
-  --font-serif: Charter, "Bitstream Charter", "Sitka Text", Cambria, Georgia, serif;
+  /* https://systemfontstack.com */
+  --font-sans: -apple-system, BlinkMacSystemFont, "Avenir Next", Avenir, "Segoe UI", "Helvetica Neue", "Adwaita Sans", Cantarell, Ubuntu, Roboto, Noto, Helvetica, Arial, sans-serif;
+  --font-serif: "Iowan Old Style", "Apple Garamond", Baskerville, "Times New Roman", "Droid Serif", Times, "Source Serif Pro", serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol";
   --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
 
   --page-width: 58rem;
@@ -363,7 +364,7 @@ img, video {
 /* Long-form body text: posts, About, project descriptions */
 
 .e-content {
-  font-family: var(--font-serif);
+  font-family: var(--font-sans);
   line-height: 1.65;
   overflow-wrap: break-word;
 }
